@@ -1,0 +1,328 @@
+/* reset — the layout below spaces with margin-top and gap, so UA margins
+     would double every gap. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  img, svg { display: block; max-width: 100%; }
+  table { border-spacing: 0; }
+
+  /* ---------------------------------------------------------------- tokens
+     Light is the base palette. Dark redefines only these values, twice:
+     once for the un-stamped system-dark case, once for an explicit toggle. */
+  :root {
+    --bg:        #F6F9F8;
+    --surface:   #FFFFFF;
+    --ink:       #141E1B;
+    --ink-soft:  #55635E;
+    --ink-faint: #7C8A85;
+    --rule:      #DCE5E2;
+    --rule-soft: #EAF0EE;
+    --accent:    #0E6A56;
+    --accent-ink:#0B5344;
+    --wash:      #E9F3F0;
+    --point-a:   #0E6A56;
+    --point-b:   #C9A227;
+
+    --serif: ui-serif, Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --measure: 68ch;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0E1513;
+      --surface:   #161F1C;
+      --ink:       #E7EEEB;
+      --ink-soft:  #9EAEA9;
+      --ink-faint: #7A8A85;
+      --rule:      #25322E;
+      --rule-soft: #1C2724;
+      --accent:    #52C4A2;
+      --accent-ink:#7BD6BB;
+      --wash:      #14302A;
+      --point-a:   #2F8C74;
+      --point-b:   #A8871F;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0E1513;
+    --surface:   #161F1C;
+    --ink:       #E7EEEB;
+    --ink-soft:  #9EAEA9;
+    --ink-faint: #7A8A85;
+    --rule:      #25322E;
+    --rule-soft: #1C2724;
+    --accent:    #52C4A2;
+    --accent-ink:#7BD6BB;
+    --wash:      #14302A;
+    --point-a:   #2F8C74;
+    --point-b:   #A8871F;
+  }
+
+  /* ------------------------------------------------------------------ base */
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .sheet {
+    max-width: 46rem;
+    margin: 0 auto;
+    background: var(--surface);
+    border-inline: 1px solid var(--rule-soft);
+    min-height: 100vh;
+  }
+
+  .body-copy { padding: 0 var(--pad) 4rem; }
+
+  /* ---------------------------------------------------------------- header
+     One flourish, kept out of the reading area: the alternating points of a
+     board's edge, hanging from the top of the page. */
+  .board-edge {
+    height: 26px;
+    background-image:
+      conic-gradient(from 315deg at 50% 100%, var(--point-a) 90deg, transparent 0),
+      conic-gradient(from 315deg at 50% 100%, var(--point-b) 90deg, transparent 0);
+    background-size: 104px 26px, 104px 26px;
+    background-position: 0 0, 52px 0;
+    background-repeat: repeat-x, repeat-x;
+  }
+
+  .masthead {
+    padding: 2.5rem var(--pad) 2rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+    font-weight: 650;
+    letter-spacing: -0.021em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .meta code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.94em;
+    background: var(--rule-soft);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+  }
+
+  /* -------------------------------------------------------------- headings */
+  h2 {
+    font-family: var(--sans);
+    font-size: 1.32rem;
+    font-weight: 640;
+    letter-spacing: -0.014em;
+    line-height: 1.25;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 640;
+    letter-spacing: 0.005em;
+    margin-top: 2rem;
+    color: var(--accent-ink);
+  }
+
+  h2 + h3 { margin-top: 1.5rem; }
+
+  p { margin-top: 1rem; max-width: var(--measure); }
+  h2 + p, h3 + p { margin-top: 0.7rem; }
+
+  strong { font-weight: 700; color: var(--ink); }
+
+  a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.07em;
+  }
+  a:hover { text-decoration-thickness: 0.14em; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ----------------------------------------------------------------- lists */
+  ul { margin-top: 1rem; padding-left: 1.15rem; max-width: var(--measure); }
+  li { margin-top: 0.5rem; }
+  li::marker { color: var(--accent); }
+
+  /* ---------------------------------------------------------------- tables
+     Each is a two-column "what / why" register, so the left column is fixed
+     and the right one takes the slack. */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 30rem;
+    font-family: var(--sans);
+    font-size: 0.895rem;
+    line-height: 1.6;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  thead th {
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: var(--rule-soft);
+    border-bottom: 1px solid var(--rule);
+  }
+  td:first-child, th:first-child { width: 34%; }
+  td:first-child { color: var(--ink); font-weight: 550; }
+  td:last-child { color: var(--ink-soft); }
+
+  /* -------------------------------------------------------------- callouts */
+  .summary {
+    margin-top: 2rem;
+    padding: 1.3rem 1.4rem;
+    background: var(--wash);
+    border-radius: 5px;
+    border: 1px solid var(--rule);
+  }
+  .summary .eyebrow { margin-bottom: 0.2rem; display: block; }
+  .summary ul { margin-top: 0.6rem; padding-left: 1.1rem; }
+  .summary li { color: var(--ink); }
+
+  .flag {
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    background: var(--wash);
+    border-radius: 0 4px 4px 0;
+  }
+  .flag p { margin-top: 0; max-width: none; }
+  .flag p + p { margin-top: 0.7rem; }
+
+  /* ------------------------------------------------------------------- toc */
+  nav.toc {
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.865rem;
+  }
+  nav.toc ol {
+    margin-top: 0.7rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.35rem 1.5rem;
+  }
+  nav.toc li { margin-top: 0; }
+  nav.toc a { text-decoration: none; color: var(--ink-soft); }
+  nav.toc a:hover { color: var(--accent-ink); text-decoration: underline; }
+
+  /* ---------------------------------------------------------------- footer */
+  footer {
+    margin-top: 3rem;
+    padding: 1.6rem var(--pad) 2.5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  footer strong { font-weight: 650; }
+
+  :target { scroll-margin-top: 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  @media print {
+    .sheet { border: 0; }
+    nav.toc { display: none; }
+    h2 { break-after: avoid; }
+    .table-wrap { break-inside: avoid; }
+  }
+
+  /* ------------------------------------------------------ request steps
+     A real sequence — the numbers carry order the reader needs, so they are
+     information rather than ornament. */
+  ol.steps {
+    margin-top: 1.1rem;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    max-width: var(--measure);
+  }
+  ol.steps li {
+    margin-top: 0;
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 1.7rem 1fr;
+    gap: 0.9rem;
+    align-items: start;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 650;
+    line-height: 1.7rem;
+    text-align: center;
+    color: var(--surface);
+    background: var(--accent);
+    border-radius: 50%;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  ol.steps li::marker { content: none; }
+
+  .page-nav {
+    margin-top: 2.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.875rem;
+  }

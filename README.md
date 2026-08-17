@@ -12,23 +12,28 @@ Paste these into Play Console:
 | Play Console field | URL |
 |---|---|
 | Privacy policy | `https://seriinaamaa.github.io/backgammon-privacy/` |
-| Data deletion | `https://seriinaamaa.github.io/backgammon-privacy/#data-deletion` |
+| Delete account | `https://seriinaamaa.github.io/backgammon-privacy/delete-account.html` |
 
-Both point at the same page — the deletion instructions live under the
-`#data-deletion` anchor.
+The deletion URL is a page of its own rather than an anchor on the policy,
+because Play requires that link to name the app or developer, feature the
+request steps prominently, and state what is deleted or kept. A dedicated page
+satisfies all three without a reviewer having to scroll.
 
 ## Editing it
 
-`index.html` is the whole site: one self-contained file, no build step and no
-dependencies. Edit it on github.com (open the file, press `.` or click the
-pencil) or locally, then commit to `main` — Pages redeploys within a minute or
-so.
+Three files, no build step and no dependencies:
 
-When you change anything of substance, update the date in **two** places so
-they stay in step:
+| File | What it is |
+|---|---|
+| `index.html` | the privacy policy |
+| `delete-account.html` | the account deletion instructions |
+| `style.css` | shared styling for both pages |
 
-- the `Last updated` line in the masthead, near the top of the page
-- the same date in the `<footer>` at the bottom
+Edit on github.com (open the file, press `.` or click the pencil) or locally,
+then commit to `main` — Pages redeploys within a minute or so.
+
+When you change anything of substance, update the date in the masthead and the
+`<footer>` of whichever page you touched, so the two stay in step.
 
 ## Keeping it truthful
 
