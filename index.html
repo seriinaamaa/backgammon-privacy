@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privacy policy for Backgammon: Voice Chat &amp; Play (com.asdev.backgammon) — what the app collects, why, and how to delete your account.">
+<meta name="color-scheme" content="light dark">
+<title>Backgammon Privacy Policy</title>
+<style>
+  /* reset — the layout below spaces with margin-top and gap, so UA margins
+     would double every gap. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  img, svg { display: block; max-width: 100%; }
+  table { border-spacing: 0; }
+
+  /* ---------------------------------------------------------------- tokens
+     Light is the base palette. Dark redefines only these values, twice:
+     once for the un-stamped system-dark case, once for an explicit toggle. */
+  :root {
+    --bg:        #F6F9F8;
+    --surface:   #FFFFFF;
+    --ink:       #141E1B;
+    --ink-soft:  #55635E;
+    --ink-faint: #7C8A85;
+    --rule:      #DCE5E2;
+    --rule-soft: #EAF0EE;
+    --accent:    #0E6A56;
+    --accent-ink:#0B5344;
+    --wash:      #E9F3F0;
+    --point-a:   #0E6A56;
+    --point-b:   #C9A227;
+
+    --serif: ui-serif, Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --measure: 68ch;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0E1513;
+      --surface:   #161F1C;
+      --ink:       #E7EEEB;
+      --ink-soft:  #9EAEA9;
+      --ink-faint: #7A8A85;
+      --rule:      #25322E;
+      --rule-soft: #1C2724;
+      --accent:    #52C4A2;
+      --accent-ink:#7BD6BB;
+      --wash:      #14302A;
+      --point-a:   #2F8C74;
+      --point-b:   #A8871F;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0E1513;
+    --surface:   #161F1C;
+    --ink:       #E7EEEB;
+    --ink-soft:  #9EAEA9;
+    --ink-faint: #7A8A85;
+    --rule:      #25322E;
+    --rule-soft: #1C2724;
+    --accent:    #52C4A2;
+    --accent-ink:#7BD6BB;
+    --wash:      #14302A;
+    --point-a:   #2F8C74;
+    --point-b:   #A8871F;
+  }
+
+  /* ------------------------------------------------------------------ base */
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .sheet {
+    max-width: 46rem;
+    margin: 0 auto;
+    background: var(--surface);
+    border-inline: 1px solid var(--rule-soft);
+    min-height: 100vh;
+  }
+
+  .body-copy { padding: 0 var(--pad) 4rem; }
+
+  /* ---------------------------------------------------------------- header
+     One flourish, kept out of the reading area: the alternating points of a
+     board's edge, hanging from the top of the page. */
+  .board-edge {
+    height: 26px;
+    background-image:
+      conic-gradient(from 315deg at 50% 100%, var(--point-a) 90deg, transparent 0),
+      conic-gradient(from 315deg at 50% 100%, var(--point-b) 90deg, transparent 0);
+    background-size: 104px 26px, 104px 26px;
+    background-position: 0 0, 52px 0;
+    background-repeat: repeat-x, repeat-x;
+  }
+
+  .masthead {
+    padding: 2.5rem var(--pad) 2rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+    font-weight: 650;
+    letter-spacing: -0.021em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .meta code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.94em;
+    background: var(--rule-soft);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+  }
+
+  /* -------------------------------------------------------------- headings */
+  h2 {
+    font-family: var(--sans);
+    font-size: 1.32rem;
+    font-weight: 640;
+    letter-spacing: -0.014em;
+    line-height: 1.25;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 640;
+    letter-spacing: 0.005em;
+    margin-top: 2rem;
+    color: var(--accent-ink);
+  }
+
+  h2 + h3 { margin-top: 1.5rem; }
+
+  p { margin-top: 1rem; max-width: var(--measure); }
+  h2 + p, h3 + p { margin-top: 0.7rem; }
+
+  strong { font-weight: 700; color: var(--ink); }
+
+  a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.07em;
+  }
+  a:hover { text-decoration-thickness: 0.14em; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ----------------------------------------------------------------- lists */
+  ul { margin-top: 1rem; padding-left: 1.15rem; max-width: var(--measure); }
+  li { margin-top: 0.5rem; }
+  li::marker { color: var(--accent); }
+
+  /* ---------------------------------------------------------------- tables
+     Each is a two-column "what / why" register, so the left column is fixed
+     and the right one takes the slack. */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 30rem;
+    font-family: var(--sans);
+    font-size: 0.895rem;
+    line-height: 1.6;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  thead th {
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: var(--rule-soft);
+    border-bottom: 1px solid var(--rule);
+  }
+  td:first-child, th:first-child { width: 34%; }
+  td:first-child { color: var(--ink); font-weight: 550; }
+  td:last-child { color: var(--ink-soft); }
+
+  /* -------------------------------------------------------------- callouts */
+  .summary {
+    margin-top: 2rem;
+    padding: 1.3rem 1.4rem;
+    background: var(--wash);
+    border-radius: 5px;
+    border: 1px solid var(--rule);
+  }
+  .summary .eyebrow { margin-bottom: 0.2rem; display: block; }
+  .summary ul { margin-top: 0.6rem; padding-left: 1.1rem; }
+  .summary li { color: var(--ink); }
+
+  .flag {
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    background: var(--wash);
+    border-radius: 0 4px 4px 0;
+  }
+  .flag p { margin-top: 0; max-width: none; }
+  .flag p + p { margin-top: 0.7rem; }
+
+  /* ------------------------------------------------------------------- toc */
+  nav.toc {
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.865rem;
+  }
+  nav.toc ol {
+    margin-top: 0.7rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.35rem 1.5rem;
+  }
+  nav.toc li { margin-top: 0; }
+  nav.toc a { text-decoration: none; color: var(--ink-soft); }
+  nav.toc a:hover { color: var(--accent-ink); text-decoration: underline; }
+
+  /* ---------------------------------------------------------------- footer */
+  footer {
+    margin-top: 3rem;
+    padding: 1.6rem var(--pad) 2.5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  footer strong { font-weight: 650; }
+
+  :target { scroll-margin-top: 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  @media print {
+    .sheet { border: 0; }
+    nav.toc { display: none; }
+    h2 { break-after: avoid; }
+    .table-wrap { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="board-edge" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <span class="eyebrow">Backgammon: Voice Chat &amp; Play</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      Last updated 17 August 2026 · Android package <code>com.asdev.backgammon</code><br>
+      Published by <strong>A.S. DEV</strong> · <a href="mailto:mustafaaa.dev@gmail.com">mustafaaa.dev@gmail.com</a>
+    </p>
+  </header>
+
+  <div class="body-copy">
+    <p>This policy explains what the Backgammon: Voice Chat &amp; Play mobile app
+    (&ldquo;the app&rdquo;) collects, why, and what you can do about it. For any
+    question about this policy or about your data, contact
+    <a href="mailto:mustafaaa.dev@gmail.com">mustafaaa.dev@gmail.com</a>.</p>
+
+    <div class="summary">
+      <span class="eyebrow">The short version</span>
+      <ul>
+        <li>You can play the whole single-device game — the tutorial, pass-and-play,
+        and matches against the computer — <strong>without an account and without
+        sending us anything</strong>.</li>
+        <li>An account is only needed to play <em>other people</em>: online matches,
+        friends, the daily reward, and the cosmetics store.</li>
+        <li>We do not use advertising networks, analytics SDKs, or crash-reporting
+        services. We do not sell your data, and we do not share it with third
+        parties for marketing.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <span class="eyebrow">Contents</span>
+      <ol>
+        <li><a href="#collect">What we collect, and when</a></li>
+        <li><a href="#voice">Voice chat</a></li>
+        <li><a href="#third-parties">Who else touches your data</a></li>
+        <li><a href="#retention">How long we keep things</a></li>
+        <li><a href="#choices">Your choices</a></li>
+        <li><a href="#data-deletion">Deleting your account</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="collect">What we collect, and when</h2>
+
+    <h3>If you never sign in</h3>
+    <p>Nothing leaves your device. Your settings, your chosen language, and whether
+    you have seen the intro are stored locally on the phone only.</p>
+
+    <h3>When you create an account</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Email address and password</td><td>To create and secure your account. Handled by our authentication provider; passwords are stored hashed and we never see them in readable form.</td></tr>
+          <tr><td>Google sign-in, if you choose it instead</td><td>You can sign in with Google rather than a password. We receive only the email address and account identifier Google returns — never your Google password. Google&rsquo;s own privacy policy governs the sign-in itself.</td></tr>
+          <tr><td>Username</td><td>Shown to opponents, on the leaderboard, and in your friends list. Public to other signed-in players by design.</td></tr>
+          <tr><td>Avatar image reference</td><td>Shown next to your name.</td></tr>
+          <tr><td>Preferred language</td><td>So the app opens in the language you chose.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>While you play online</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Match records — variant, players, dice, board state, result</td><td>To run the match, let you rejoin after a disconnect, and settle who won.</td></tr>
+          <tr><td>Move history</td><td>Same as above; also protects against a client claiming an illegal move.</td></tr>
+          <tr><td>Rating (ELO), rated game and win counts</td><td>To rank you and to find you a fair opponent.</td></tr>
+          <tr><td>Matchmaking queue entry</td><td>Held only while you are waiting for an opponent.</td></tr>
+          <tr><td>Room records — room code, visibility, chosen variant, chat mode</td><td>To run private and public rooms.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Chat and safety</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Text and quick-chat messages sent during a match</td><td>To deliver them to your opponent and to investigate reports.</td></tr>
+          <tr><td>Friend requests and friendships</td><td>To show your friends list and let you invite each other to matches.</td></tr>
+          <tr><td>Blocks you set</td><td>To keep you from being matched with that player again.</td></tr>
+          <tr><td>Reports you file — who, which match, and your stated reason</td><td>To investigate abuse.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Daily rewards and cosmetics</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Coin balance, items you own, items you have equipped</td><td>To run the in-game economy.</td></tr>
+          <tr><td>Login streak, longest streak, and which days you claimed</td><td>To work out the daily reward you are owed.</td></tr>
+          <tr><td>Your device&rsquo;s time zone</td><td>So &ldquo;a day&rdquo; means a day where you are, rather than in UTC.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>There are no real-money purchases in the app. Coins are earned by playing
+    and by signing in; they have no cash value and cannot be bought.</p>
+
+    <h3>Notifications</h3>
+    <p>The daily-reward reminder is scheduled <strong>on your device</strong>.
+    There is no push service, no device token is collected, and no notification
+    data is sent anywhere. You can turn the reminder off in Settings, or revoke
+    the notifications permission in Android settings.</p>
+
+    <h2 id="voice">Voice chat</h2>
+
+    <p>Voice is <strong>off until both players turn it on.</strong> One player
+    invites, the other accepts, and only then does anything open. Declining, or
+    simply not answering, leaves the microphone untouched. Either player can hang
+    up at any time, and muting stops your microphone being sent at all.</p>
+
+    <p><strong>We never record or store your audio.</strong> There is no recording
+    feature, no transcript, no copy on our servers, and nothing written to your
+    phone.</p>
+
+    <p><strong>Your audio goes directly to the other player&rsquo;s phone</strong>,
+    not through us. Two consequences follow from that, and the second is the one
+    worth reading twice:</p>
+
+    <ul>
+      <li>Audio is encrypted in transit. WebRTC — the technology the call uses —
+      requires it, and there is no setting that turns it off.</li>
+      <li><strong>A direct connection means the two phones exchange network
+      addresses. Your opponent&rsquo;s device can see your IP address, and yours
+      can see theirs.</strong> This is how any direct connection works, and it
+      applies to every app that uses peer-to-peer voice. An IP address is a rough
+      indicator of city and internet provider, not of who or where you are
+      precisely. If you would rather not share it with an opponent, do not accept
+      voice invitations — text and quick chat never expose it.</li>
+    </ul>
+
+    <p><strong>When a direct connection is impossible</strong> — some mobile and
+    workplace networks block them — the audio is passed through a relay server we
+    operate. The relay forwards the encrypted stream between the two phones; it
+    cannot read the contents and does not store them. In this case your opponent
+    sees the relay&rsquo;s address rather than yours.</p>
+
+    <p><strong>Setting up a call</strong> means the two phones exchanging short
+    technical messages (network candidates and audio-format descriptions) through
+    the same Supabase realtime channel the match uses. These are delivered and
+    discarded — not saved to the database. The server checks on every message that
+    you are one of the two players in that specific active match, so nobody
+    outside a match can join or ring its players.</p>
+
+    <p><strong>The microphone permission</strong> is requested the first time you
+    opt in to a call, never at launch, and the app asks for nothing else. Refusing
+    it leaves the rest of the app fully working. You can revoke it later in your
+    phone&rsquo;s settings, or choose a chat mode without voice — per match, or as
+    a default in Settings.</p>
+
+    <h2 id="third-parties">Who else touches your data</h2>
+
+    <p>The app&rsquo;s backend — database, authentication, and realtime messaging —
+    is hosted on <strong>Supabase</strong>. Your account and gameplay data is
+    stored on Supabase infrastructure, and they process it only to provide that
+    hosting.</p>
+
+    <p><strong>If you sign in with Google</strong>, that sign-in happens with
+    Google, and Google&rsquo;s privacy policy applies to it. We receive only your
+    email address and an account identifier back.</p>
+
+    <p><strong>When you start a voice call</strong>, the app asks a public STUN
+    server — operated by <strong>Google</strong> or <strong>Cloudflare</strong> —
+    to discover how your phone appears to the internet, which is the standard
+    first step of any direct connection. Those servers see your IP address for
+    that moment. They receive no audio, no account information, and nothing about
+    the match, and this happens only when you accept a voice call — never during
+    normal play.</p>
+
+    <p>We use no advertising SDK, no analytics SDK, and no crash-reporting SDK.
+    No data is shared with advertisers or data brokers.</p>
+
+    <h2 id="retention">How long we keep things</h2>
+    <ul>
+      <li>Account, profile, wallet, inventory and streak data: for as long as your
+      account exists.</li>
+      <li>Match records, moves and chat messages: kept while the match is live and
+      retained afterwards so results, ratings and abuse reports stay checkable.</li>
+      <li>Matchmaking queue entries: deleted as soon as you are matched or leave
+      the queue.</li>
+      <li>Reports: retained while the report is open and for a reasonable period
+      after, so repeat behaviour can be recognised.</li>
+    </ul>
+
+    <h2 id="choices">Your choices</h2>
+    <ul>
+      <li><strong>Play without an account.</strong> Offline and pass-and-play need
+      no sign-in.</li>
+      <li><strong>Turn chat off.</strong> Each match has a chat mode, and the more
+      restrictive of the two players&rsquo; settings applies. You can default it to
+      muted in Settings.</li>
+      <li><strong>Block and report.</strong> Both are available from the board
+      during a match.</li>
+      <li><strong>Access and correction.</strong> You can change your username,
+      avatar, and language in the app. To request a copy of your data, email us
+      from the address on the account.</li>
+    </ul>
+
+    <h2 id="data-deletion">Deleting your account and data</h2>
+
+    <div class="flag">
+      <p><strong>To delete your account and its associated data, email
+      <a href="mailto:mustafaaa.dev@gmail.com?subject=Account%20deletion%20request">mustafaaa.dev@gmail.com</a>
+      from the address on the account, with the subject &ldquo;Account deletion
+      request&rdquo;.</strong></p>
+      <p>We confirm receipt and action the deletion within 30 days. No other
+      information is needed — emailing from the account address is how we verify
+      the request is yours.</p>
+    </div>
+
+    <p>Deleting your account removes your profile, username, avatar, preferred
+    language, rating, wallet and coin balance, inventory and equipped cosmetics,
+    daily-streak history, friends, blocks, and any matchmaking queue entry.</p>
+
+    <p>Match and move records are retained in a form that no longer identifies
+    you, because a finished match belongs to your opponent too. Reports you have
+    filed are retained for moderation, detached from your identity.</p>
+
+    <h2 id="children">Children</h2>
+    <p>The app is not directed at children under 13, and we do not knowingly
+    collect data from them. Because the app carries player-to-player chat, we ask
+    that under-18 players use it with a parent&rsquo;s or guardian&rsquo;s
+    awareness. If you believe a child under 13 has created an account, email us
+    and we will remove it.</p>
+
+    <h2 id="security">Security</h2>
+    <p>Access to data is enforced at the database level: row-level security
+    decides which rows an account can read or write, and values the server owns —
+    your rating and the dice — are not writable by clients at all. Traffic between
+    the app and the backend is encrypted in transit.</p>
+    <p>No system is perfectly secure, and we cannot guarantee absolute security.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>If this policy changes materially, we will update the date at the top and,
+    for significant changes, notify you in the app.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p><strong>A.S. DEV</strong> —
+    <a href="mailto:mustafaaa.dev@gmail.com">mustafaaa.dev@gmail.com</a></p>
+  </div>
+
+  <footer>
+    <strong>Backgammon: Voice Chat &amp; Play</strong> · com.asdev.backgammon<br>
+    Privacy policy last updated 17 August 2026.
+  </footer>
+</div>
+</body>
+</html>
