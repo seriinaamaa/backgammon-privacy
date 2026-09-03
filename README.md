@@ -40,15 +40,23 @@ When you change anything of substance, update the date in the masthead and the
 The policy describes what the app actually does, so it has to be revisited when
 the app changes. Things that would make it wrong today:
 
-- **Adding an analytics, ads, or crash-reporting SDK.** The policy states plainly
-  that there are none.
+- **Changing how ads work.** The policy names Google AdMob and exactly two
+  formats — a banner on the home screen and rewarded video the player taps to
+  watch — with consent through Google's framework in the EEA/UK, and says the
+  account identifier is sent with rewarded ads so the reward can be verified
+  server-side. A new format, a second network, ads on the board, or ads shown to
+  under-13s would each make it wrong.
+- **Adding an analytics or crash-reporting SDK.** The policy states plainly that
+  there are none.
 - **Turning on Sign in with Apple** (`--dart-define=SUPABASE_APPLE_SIGN_IN=true`).
   Apple sign-in is described nowhere in this policy; the app currently builds
   with it off.
 - **Adding real-money purchases.** The policy says coins cannot be bought.
 - **Adding push notifications.** The policy says reminders are scheduled
   on-device and no device token is collected.
-- **Changing what account deletion removes**, which is enumerated in the
-  deletion section.
+- **Changing what account deletion removes, or how it is done.** Both pages say
+  it is in the app (Settings → Account → Delete account), immediate, and removes
+  everything including match records — with email as the route for people who
+  no longer have the app.
 
 The contact and deletion-request address is **mustafaaa.dev@gmail.com**.
